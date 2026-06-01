@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cgpw7jwcreeku"]
+
+[ext_resource type="Script" uid="uid://c5wee1ybycbeb" path="res://scripts/world.gd" id="1_0163h"]
+[ext_resource type="PackedScene" uid="uid://ck8dje7r6rv2v" path="res://scenes/turret.tscn" id="2_turret"]
+[ext_resource type="Script" uid="uid://deyx0hlmo8so" path="res://scripts/free_camera.gd" id="3_free_camera"]
+[ext_resource type="PackedScene" uid="uid://co3h8fx7yc30r" path="res://scenes/Turret Gun.tscn" id="5_turret_m"]
+[ext_resource type="PackedScene" uid="uid://c2t8ktpfyjh8l" path="res://scenes/Turret Gun 2.tscn" id="6_turret_c"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5my2n"]
+
+[sub_resource type="Sky" id="Sky_v644a"]
+sky_material = SubResource("ProceduralSkyMaterial_5my2n")
+
+[sub_resource type="Environment" id="Environment_5n4yu"]
+background_mode = 2
+sky = SubResource("Sky_v644a")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_camera_target"]
+radius = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j3srt"]
+albedo_color = Color(0.151276, 0.151276, 0.151276, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2saqr"]
+material = SubResource("StandardMaterial3D_j3srt")
+size = Vector3(1, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b2ehf"]
+size = Vector3(1, 2, 1)
+
+[node name="World" type="Node3D" unique_id=841286755]
+script = ExtResource("1_0163h")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1409485791]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+light_color = Color(0.843184, 0.843184, 0.843184, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=505220102]
+environment = SubResource("Environment_5n4yu")
+
+[node name="CameraPlayer" type="CharacterBody3D" parent="." unique_id=1420920948 groups=["camera_target"]]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 28, 28)
+collision_mask = 3
+script = ExtResource("3_free_camera")
+
+[node name="Camera3D" type="Camera3D" parent="CameraPlayer" unique_id=516428471]
+current = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraPlayer" unique_id=743267249]
+shape = SubResource("SphereShape3D_camera_target")
+
+[node name="Turret_Friendly" parent="." unique_id=1843755850 instance=ExtResource("2_turret")]
+transform = Transform3D(1, -0.000631163, 0.000640167, 0.00063157, 1, -0.000662779, -0.000639767, 0.000663165, 1, 27.488747, 3.74075, 16.458908)
+target_group = "camera_target"
+debug_mode = true
+detection_radius = 10.0
+
+[node name="TurretM" parent="." unique_id=1932656366 instance=ExtResource("5_turret_m")]
+transform = Transform3D(1, -1.96337e-10, 0, 2.63185e-11, 1, 0, 0, 1.16415e-10, 1, -6.45361, 3.79697, 13.26609)
+target_group = "camera_target"
+debug_mode = true
+
+[node name="TurretM2" parent="." unique_id=622384859 instance=ExtResource("5_turret_m")]
+transform = Transform3D(1, -1.36117e-09, 0, 2.63185e-11, 1, 0, 0, 9.31323e-10, 1, -20.2982, 3.83897, -2.92603)
+target_group = "camera_target"
+debug_mode = true
+
+[node name="TurretC" parent="." unique_id=869821503 instance=ExtResource("6_turret_c")]
+transform = Transform3D(1, -1.96337e-10, 0, 2.63185e-11, 1, 0, 0, 1.16415e-10, 1, -1.74788, 3.87266, -9.36772)
+target_groups = "camera_target"
+debug_mode = true
+
+[node name="Turret_spawner" type="StaticBody3D" parent="." unique_id=1593703378]
+transform = Transform3D(1, -8.95852e-10, 0, 2.63185e-11, 1, 0, 0, 8.14907e-10, 1, 14.5791, 4.55302, 12.1149)
+visible = false
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Turret_spawner" unique_id=1415303146]
+transform = Transform3D(1, -1.12914e-09, 0, 2.63185e-11, 1, 0, 0, 1.16415e-09, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_2saqr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Turret_spawner" unique_id=165000594]
+shape = SubResource("BoxShape3D_b2ehf")
